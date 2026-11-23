@@ -1,0 +1,402 @@
+/* =====================================================================
+   HOME — apresentação pessoal + biblioteca em destaque
+   ===================================================================== */
+
+.home {
+  display: grid;
+  gap: clamp(12px, 1.6vh, 20px);
+  max-width: 1640px;
+  margin: 0 auto;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(160px, 260px);
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(14px, 2vh, 24px) clamp(20px, 3vw, 44px);
+  animation: panel-in 0.45s var(--ease) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.hero__avatar {
+  position: relative;
+}
+.avatar-frame {
+  width: clamp(140px, min(14vw, 25vh), 224px);
+  aspect-ratio: 1 / 1.04;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 30%, #bfe2ff 0%, #7cc1fb 55%, #3a98ec 100%);
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 2px rgba(26, 140, 242, 0.25), 0 18px 30px -16px rgba(10, 80, 160, 0.7);
+  transition: transform 0.35s var(--spring);
+}
+:root[data-theme='dark'] .avatar-frame {
+  border-color: #dbe7f3;
+}
+.avatar-frame:hover {
+  transform: rotate(-2deg) scale(1.02);
+}
+.avatar-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transform: translateY(6%);
+}
+.hero__avatar-badge {
+  position: absolute;
+  left: -12px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--btn-face);
+  box-shadow: var(--shadow-btn);
+  color: var(--ink-2);
+  transition: transform 0.2s var(--spring), color 0.2s;
+}
+.hero__avatar-badge:hover {
+  transform: scale(1.1);
+  color: var(--blue-2);
+}
+
+.hero__body {
+  display: grid;
+  gap: clamp(6px, 1vh, 10px);
+  justify-items: start;
+}
+.hero__title {
+  font-size: clamp(2rem, 1.2rem + min(2.2vw, 3.4vh), 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.hero__subtitle {
+  font-size: clamp(1.02rem, 0.9rem + 0.4vw, 1.3rem);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.hero__desc {
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+}
+.hero .chips {
+  margin: 4px 0 6px;
+}
+
+/* elemento decorativo */
+.decor {
+  position: relative;
+  height: 100%;
+  min-height: 160px;
+  border-left: 3px solid var(--stroke);
+  display: grid;
+  place-items: center;
+}
+.decor__star {
+  width: min(220px, 90%);
+  animation: float 6s ease-in-out infinite;
+}
+.decor__orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--star-b));
+  box-shadow: 0 8px 16px -8px rgba(18, 50, 90, 0.5);
+  animation: float 5s ease-in-out infinite reverse;
+}
+.decor__orb--a {
+  width: 26px;
+  height: 26px;
+  top: 12%;
+  right: 8%;
+}
+.decor__orb--b {
+  width: 14px;
+  height: 14px;
+  bottom: 14%;
+  left: 18%;
+  animation-delay: -2s;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+
+/* ---------- PAINEL "MEUS PROJETOS" ---------- */
+.library-panel {
+  padding: clamp(14px, 2vh, 22px) clamp(16px, 2vw, 30px) clamp(10px, 1.4vh, 16px);
+  animation: panel-in 0.45s 0.08s var(--ease) both;
+}
+.library-panel .panel__head {
+  padding: 0 6px 6px;
+}
+
+.carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+}
+.carousel__track {
+  --n: 6;
+  --gap: clamp(12px, 1.2vw, 20px);
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* espaço para o card crescer/brilhar sem ser cortado */
+  padding: 16px 8px 18px;
+  margin: -8px -8px -6px;
+  overscroll-behavior-x: contain;
+}
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+.carousel__item {
+  flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.carousel__hint {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+@media (max-width: 1100px) {
+  .carousel__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 1440px) {
+  .carousel__track {
+    --n: 5;
+  }
+}
+@media (max-width: 1180px) {
+  .carousel__track {
+    --n: 4;
+  }
+}
+@media (max-width: 900px) {
+  .carousel__track {
+    --n: 3;
+  }
+}
+
+/* ---------- CARD DE PROJETO (capa de jogo) ---------- */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 22px;
+  background: var(--panel-solid);
+  border: 4px solid var(--panel-edge);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.28s var(--spring), box-shadow 0.28s;
+  outline: none;
+}
+.game-card__cover {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--accent);
+  border-radius: 16px 16px 6px 6px;
+  margin: 3px 3px 0;
+}
+.game-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.game-card__gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 32%, transparent 45%), linear-gradient(0deg, rgba(0, 0, 0, 0.18), transparent 40%);
+  pointer-events: none;
+}
+.game-card__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1d242e;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.game-card__label {
+  display: grid;
+  gap: 1px;
+  padding: 10px 12px 12px;
+  text-align: center;
+}
+.game-card__title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.game-card__sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.game-card__summary {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.game-card__summary--short {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+  transform: translateY(-6px) scale(1.035);
+  box-shadow: 0 0 0 3px var(--blue), 0 0 0 8px rgba(26, 140, 242, 0.22), 0 22px 40px -14px var(--blue-glow);
+}
+.game-card:hover .game-card__cover img,
+.game-card:focus-visible .game-card__cover img {
+  transform: scale(1.06);
+}
+.game-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* ---------- celular / tablet ---------- */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .decor {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 22px 18px;
+    gap: 16px;
+  }
+  .hero__body {
+    justify-items: center;
+  }
+  .hero .chips {
+    justify-content: center;
+  }
+  .avatar-frame {
+    width: 150px;
+  }
+  .hero__title {
+    font-size: 2.3rem;
+  }
+  .hero__subtitle {
+    font-size: 1.02rem;
+  }
+  .hero__desc {
+    font-size: 0.94rem;
+  }
+  .chip {
+    padding: 6px 11px;
+    font-size: 0.86rem;
+  }
+  .hero__avatar-badge {
+    width: 40px;
+    height: 40px;
+    left: -8px;
+    bottom: 10px;
+  }
+  .carousel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carousel__arrow,
+  .carousel__hint {
+    display: none;
+  }
+  .carousel__track {
+    --n: 1.7;
+    scroll-snap-type: x mandatory;
+  }
+  .library-panel {
+    padding: 16px 12px 12px;
+  }
+  .library-panel .panel__head {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .link-more {
+    padding: 6px 4px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (hover: none) {
+  .carousel__hint {
+    display: none;
+  }
+}
+
+/* notebooks com pouca altura (ex.: 1366×768): compacta a home para caber sem rolagem */
+@media (max-height: 840px) and (min-width: 861px) {
+  .avatar-frame {
+    width: clamp(130px, 22vh, 190px);
+  }
+  .hero__title {
+    font-size: clamp(1.9rem, 5.2vh, 2.8rem);
+  }
+  .hero__subtitle {
+    font-size: 1.02rem;
+  }
+  .hero__desc {
+    font-size: 0.9rem;
+  }
+  .hero .chips {
+    margin: 0;
+  }
+  .chip {
+    padding: 5px 11px;
+    font-size: 0.86rem;
+  }
+  .btn--pill {
+    min-height: 46px;
+  }
+  .decor__star {
+    width: min(170px, 80%);
+  }
+  .game-card__summary--short {
+    display: none;
+  }
+  .game-card__label {
+    padding: 8px 10px 10px;
+  }
+}

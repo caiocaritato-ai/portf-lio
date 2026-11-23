@@ -1,0 +1,590 @@
+/* =====================================================================
+   SHELL — estrutura do sistema: barra superior, tela, dock, modais
+   ===================================================================== */
+
+.system {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.screen {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 14px clamp(14px, 2.2vw, 34px) 26px;
+  animation: screen-in 0.32s var(--ease) both;
+}
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+}
+
+/* ---------- barra superior ---------- */
+.topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 62px;
+  margin: 10px clamp(10px, 1.6vw, 26px) 0;
+  padding: 0 14px 0 10px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(240, 245, 250, 0.7));
+  border: 3px solid var(--panel-edge);
+  box-shadow: 0 8px 22px -14px rgba(18, 50, 90, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+:root[data-theme='dark'] .topbar {
+  background: linear-gradient(180deg, rgba(44, 51, 61, 0.9), rgba(32, 38, 47, 0.85));
+}
+/* fio azul de "sistema ativo" */
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  bottom: -3px;
+  width: 110px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+}
+
+.topbar__home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 16px;
+  transition: background 0.2s;
+}
+.topbar__home:hover {
+  background: var(--blue-soft);
+}
+.topbar__home-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(180deg, #5cb8ff, var(--blue) 55%, var(--blue-2));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 6px 12px -6px var(--blue-glow);
+}
+.topbar__name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  letter-spacing: -0.01em;
+}
+
+.topbar__status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-2);
+}
+.topbar__clock {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.topbar__sys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar__icon-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink-3);
+  transition: background 0.2s, color 0.2s, transform 0.3s var(--spring);
+}
+.topbar__icon-btn:hover {
+  background: var(--blue-soft);
+  color: var(--blue-2);
+  transform: rotate(45deg);
+}
+
+/* ---------- dock inferior ---------- */
+.dock {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  padding: 0 clamp(14px, 2vw, 34px);
+  height: 118px;
+}
+/* base do console: faixa clara com linha azul */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 62px;
+  background: linear-gradient(180deg, rgba(250, 252, 254, 0.92), rgba(228, 235, 243, 0.95));
+  border-top: 3px solid var(--panel-edge);
+  box-shadow: 0 -10px 30px -18px rgba(18, 50, 90, 0.45);
+}
+.dock::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 59px 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 2%, var(--blue) 18%, rgba(26, 140, 242, 0.25) 40%, transparent 50%, rgba(26, 140, 242, 0.25) 60%, var(--blue) 82%, transparent 98%);
+  opacity: 0.8;
+}
+:root[data-theme='dark'] .dock::before {
+  background: linear-gradient(180deg, rgba(38, 45, 55, 0.96), rgba(24, 29, 36, 0.98));
+}
+
+.dock__tray {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(6px, 1.2vw, 18px);
+  padding: 14px clamp(14px, 2vw, 30px) 0;
+  height: 112px;
+  border-radius: 46px 46px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(236, 241, 247, 0.96));
+  border: 3px solid var(--panel-edge);
+  border-bottom: 0;
+  box-shadow: 0 -12px 30px -16px rgba(18, 50, 90, 0.5);
+}
+:root[data-theme='dark'] .dock__tray {
+  background: linear-gradient(180deg, rgba(48, 56, 67, 0.98), rgba(30, 36, 44, 0.98));
+}
+
+.dock__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: clamp(78px, 7.5vw, 104px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.dock__btn {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--btn-face);
+  box-shadow: var(--shadow-btn);
+  color: var(--ink-2);
+  transition: transform 0.22s var(--spring), box-shadow 0.25s, color 0.2s, background 0.25s;
+}
+.dock__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s;
+}
+.dock__item:hover .dock__btn {
+  transform: translateY(-4px);
+  color: var(--blue-2);
+}
+.dock__item:active .dock__btn {
+  transform: translateY(0) scale(0.96);
+}
+.dock__item.is-active .dock__btn {
+  color: #fff;
+  background: linear-gradient(180deg, #62bcff 0%, var(--blue) 50%, var(--blue-2) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 -3px 0 rgba(0, 40, 100, 0.25) inset, 0 0 0 4px rgba(255, 255, 255, 0.9), 0 0 0 7px rgba(26, 140, 242, 0.35),
+    0 10px 26px -4px var(--blue-glow);
+  transform: translateY(-4px);
+}
+.dock__item.is-active .dock__label {
+  color: #fff;
+  background: var(--blue);
+  box-shadow: 0 4px 12px -4px var(--blue-glow);
+}
+.dock__item:focus-visible {
+  outline: none;
+}
+.dock__item:focus-visible .dock__btn {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.dock__hint {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  font-weight: 600;
+  color: var(--ink-2);
+  border: 0;
+  background: none;
+}
+.dock__hint--left {
+  justify-self: start;
+  cursor: pointer;
+  padding: 0 10px;
+  border-radius: 14px;
+}
+.dock__hint--left:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dock__hint--left:not(:disabled):hover {
+  color: var(--blue-2);
+}
+.dock__hint--right {
+  justify-self: end;
+  padding: 0 10px;
+}
+.hint-key {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--panel-solid);
+  background: var(--ink-2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(14, 30, 52, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in 0.2s ease both;
+}
+.modal__box {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 24px;
+  border-radius: var(--r-xl);
+  background: var(--panel-solid);
+  border: 3px solid var(--panel-edge);
+  box-shadow: 0 30px 80px -20px rgba(0, 20, 50, 0.55);
+  animation: pop-in 0.28s var(--spring) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+}
+
+/* configurações */
+.settings {
+  display: grid;
+  gap: 18px;
+}
+.settings__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+.settings__icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(180deg, #62bcff, var(--blue) 50%, var(--blue-2));
+  box-shadow: 0 8px 18px -8px var(--blue-glow);
+}
+.settings__title {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.settings__sub {
+  color: var(--ink-3);
+  font-size: 0.9rem;
+}
+.setting {
+  display: grid;
+  gap: 8px;
+}
+.setting__label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--well);
+  box-shadow: inset 0 2px 6px rgba(18, 50, 90, 0.12);
+}
+.segmented__opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.segmented__opt.is-on {
+  background: var(--btn-face);
+  color: var(--blue-2);
+  box-shadow: var(--shadow-btn);
+}
+.settings__keys ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+/* lightbox */
+.lightbox {
+  width: min(1200px, 100%);
+  padding: 18px;
+  background: #0e1217;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #eef2f6;
+}
+.lightbox__figure {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.lightbox__figure img {
+  width: 100%;
+  max-height: calc(100dvh - 170px);
+  object-fit: contain;
+  border-radius: 16px;
+}
+.lightbox__figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  padding: 0 6px 4px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.lightbox__figure figcaption strong {
+  color: #fff;
+}
+.lightbox__count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.lightbox__close {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+}
+.lightbox__nav {
+  position: absolute;
+  top: 45%;
+  z-index: 2;
+}
+.lightbox__nav--prev {
+  left: 28px;
+}
+.lightbox__nav--next {
+  right: 28px;
+}
+
+/* camada da transição "abrir aplicativo" */
+.launch-layer {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  background-color: var(--accent);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0);
+}
+.launch-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 40%), color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 860px) {
+  .topbar {
+    height: 54px;
+    margin: 8px 10px 0;
+    border-radius: 18px;
+  }
+  .topbar__name {
+    font-size: 0.95rem;
+  }
+  .topbar__clock {
+    font-size: 1.15rem;
+  }
+  .topbar__home-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+
+  .dock {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 0;
+  }
+  .dock::before,
+  .dock::after,
+  .dock__hint {
+    display: none;
+  }
+  .dock__tray {
+    justify-content: space-around;
+    gap: 0;
+    height: auto;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+  }
+  .dock__item {
+    width: auto;
+    flex: 1;
+    gap: 4px;
+  }
+  .dock__btn {
+    width: 48px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  .dock__btn svg {
+    width: 24px;
+    height: 24px;
+  }
+  .dock__label {
+    font-size: 0.68rem;
+    padding: 1px 6px;
+  }
+  .screen {
+    padding: 10px 12px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar__sys {
+    display: none;
+  }
+}
+
+@media (max-height: 840px) and (min-width: 861px) {
+  .dock {
+    height: 98px;
+  }
+  .dock__tray {
+    height: 92px;
+    padding-top: 10px;
+  }
+  .dock__btn {
+    width: 58px;
+    height: 52px;
+    border-radius: 17px;
+  }
+  .dock__btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  .dock::before {
+    height: 52px;
+  }
+  .dock::after {
+    bottom: 49px;
+  }
+  .dock__hint {
+    height: 48px;
+  }
+  .topbar {
+    height: 54px;
+  }
+}
+
+/* celular: a página rola normalmente (barra do navegador recolhe) e o dock fica fixo */
+@media (max-width: 860px) {
+  body {
+    overflow: auto;
+  }
+  .system {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    display: block;
+  }
+  .topbar {
+    position: sticky;
+    top: 8px;
+  }
+  .screen {
+    overflow: visible;
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+  .dock {
+    position: fixed;
+    inset: auto 0 0 0;
+  }
+  .topbar__name {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 480px) {
+  .topbar__sys {
+    display: none;
+  }
+  .topbar__name {
+    font-size: 0.9rem;
+  }
+}

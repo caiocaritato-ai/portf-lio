@@ -1,0 +1,396 @@
+/* =====================================================================
+   CAMADA WII — acabamento inspirado no menu do console
+   (carregada por último: só refina o visual, não muda a estrutura)
+   ===================================================================== */
+
+:root {
+  --wii-blue: #2aa6ff;
+  --wii-blue-strong: #0e8df0;
+  --wii-glow: rgba(42, 166, 255, 0.55);
+  --bevel-hi: rgba(255, 255, 255, 0.95);
+  --bevel-lo: rgba(150, 165, 185, 0.35);
+}
+
+/* ---------- fundo: listras finas horizontais, como o menu do console ---------- */
+:root[data-texture='on'] body::after {
+  opacity: 0.7;
+  background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0 1px, transparent 1px 4px);
+  background-size: auto;
+  mask-image: none;
+}
+:root[data-theme='dark'][data-texture='on'] body::after {
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 4px);
+}
+body::before {
+  background:
+    radial-gradient(120% 60% at 50% 118%, rgba(42, 166, 255, 0.32), transparent 60%),
+    linear-gradient(180deg, #f3f6f9 0%, #e4eaf0 100%);
+}
+:root[data-theme='dark'] body::before {
+  background: radial-gradient(120% 60% at 50% 118%, rgba(42, 166, 255, 0.22), transparent 60%), var(--bg);
+}
+
+/* ---------- painéis brancos com chanfro 3D ---------- */
+.panel,
+.project {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 250, 0.88) 100%);
+  border: 0;
+  box-shadow:
+    inset 0 2px 0 var(--bevel-hi),
+    inset 0 -3px 0 var(--bevel-lo),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(150, 170, 195, 0.35),
+    0 20px 40px -20px rgba(20, 60, 110, 0.4),
+    0 4px 10px -4px rgba(20, 60, 110, 0.12);
+}
+:root[data-theme='dark'] .panel,
+:root[data-theme='dark'] .project {
+  background: linear-gradient(180deg, rgba(40, 47, 57, 0.95), rgba(30, 36, 44, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 20px 44px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* barra superior com acabamento de plástico brilhante */
+.topbar {
+  border: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f6 60%, #e3e9ef 100%);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -2px 0 var(--bevel-lo), 0 0 0 1px rgba(150, 170, 195, 0.35), 0 10px 22px -14px rgba(20, 60, 110, 0.5);
+}
+
+/* ---------- CANAIS: os projetos como canais do menu ---------- */
+.game-card {
+  position: relative;
+  padding: 7px;
+  border: 0;
+  border-radius: 24px;
+  overflow: visible;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f4f7 55%, #dfe5ec 100%);
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -3px 0 rgba(140, 155, 175, 0.35),
+    0 0 0 1px rgba(150, 168, 190, 0.45),
+    0 12px 22px -12px rgba(20, 60, 110, 0.55),
+    0 2px 4px rgba(20, 60, 110, 0.1);
+  transition: transform 0.28s var(--spring), box-shadow 0.25s;
+}
+:root[data-theme='dark'] .game-card {
+  background: linear-gradient(180deg, #3a434f, #2a313b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 24px -12px rgba(0, 0, 0, 0.8);
+}
+/* "tela" do canal: vidro com cantos bem arredondados */
+.game-card__cover {
+  margin: 0;
+  border-radius: 17px;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+.game-card__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), inset 0 -10px 18px -10px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+/* reflexo curvo de vidro na metade de cima */
+.game-card__gloss {
+  background:
+    radial-gradient(140% 70% at 50% -18%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.18) 45%, transparent 46%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.16), transparent 35%);
+}
+.game-card__label {
+  padding: 8px 6px 4px;
+}
+.game-card--library .game-card__label {
+  padding: 10px 8px 6px;
+}
+
+/* seleção de canal: moldura azul grossa, brilhante e pulsando suave */
+.game-card:hover,
+.game-card:focus-visible,
+.game-card.is-pointed {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -3px 0 rgba(140, 155, 175, 0.35),
+    0 0 0 4px var(--wii-blue),
+    0 0 0 7px rgba(255, 255, 255, 0.85),
+    0 0 26px 8px var(--wii-glow),
+    0 20px 34px -14px rgba(10, 80, 160, 0.55);
+  animation: wii-pulse 1.6s ease-in-out infinite;
+}
+@keyframes wii-pulse {
+  50% {
+    box-shadow:
+      inset 0 2px 0 #fff,
+      inset 0 -3px 0 rgba(140, 155, 175, 0.35),
+      0 0 0 4px #6cc4ff,
+      0 0 0 7px rgba(255, 255, 255, 0.95),
+      0 0 34px 12px rgba(42, 166, 255, 0.35),
+      0 20px 34px -14px rgba(10, 80, 160, 0.55);
+  }
+}
+
+/* ---------- botões arredondados com profundidade ---------- */
+.btn,
+.round-btn,
+.filter,
+.segmented__opt.is-on,
+.pager,
+.hero__avatar-badge,
+.channel__icon,
+.empty-slot__icon {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f5f8 48%, #e2e8ee 52%, #eef2f6 100%);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -2px 0 rgba(140, 155, 175, 0.3), 0 0 0 1px rgba(150, 168, 190, 0.5), 0 6px 12px -6px rgba(20, 60, 110, 0.5);
+}
+.btn--primary,
+.filter.is-on {
+  background: linear-gradient(180deg, #8fd3ff 0%, var(--wii-blue) 48%, var(--wii-blue-strong) 52%, #2a9cf5 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(0, 60, 130, 0.25), 0 0 0 1px rgba(0, 90, 170, 0.45), 0 8px 16px -6px var(--wii-glow);
+}
+:root[data-theme='dark'] .btn:not(.btn--primary),
+:root[data-theme='dark'] .round-btn,
+:root[data-theme='dark'] .filter:not(.is-on),
+:root[data-theme='dark'] .pager,
+:root[data-theme='dark'] .hero__avatar-badge,
+:root[data-theme='dark'] .channel__icon {
+  background: var(--btn-face);
+  box-shadow: var(--shadow-btn);
+}
+
+/* ---------- dock: botões redondos de vidro ---------- */
+.dock__tray {
+  border: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f6 70%, #e6ebf0 100%);
+  box-shadow: inset 0 3px 0 #fff, 0 0 0 1px rgba(150, 168, 190, 0.4), 0 -12px 30px -16px rgba(20, 60, 110, 0.5);
+}
+.dock__btn {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(120% 120% at 50% 0%, #ffffff 0%, #f1f4f7 55%, #dce3ea 100%);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 rgba(140, 155, 175, 0.35), 0 0 0 1px rgba(150, 168, 190, 0.55), 0 0 0 5px rgba(255, 255, 255, 0.85),
+    0 0 0 6px rgba(150, 168, 190, 0.3), 0 8px 14px -6px rgba(20, 60, 110, 0.5);
+}
+.dock__btn::after {
+  content: '';
+  position: absolute;
+  inset: 4px 10px 50% 10px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.dock__item.is-active .dock__btn {
+  background: radial-gradient(120% 120% at 50% 0%, #a9ddff 0%, var(--wii-blue) 55%, var(--wii-blue-strong) 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(0, 60, 130, 0.25), 0 0 0 1px rgba(0, 90, 170, 0.5), 0 0 0 5px rgba(255, 255, 255, 0.95),
+    0 0 0 8px rgba(42, 166, 255, 0.4), 0 0 26px 6px var(--wii-glow);
+}
+.dock__item.is-active .dock__label {
+  background: linear-gradient(180deg, #5cc0ff, var(--wii-blue-strong));
+}
+:root[data-theme='dark'] .dock__tray {
+  background: linear-gradient(180deg, rgba(48, 56, 67, 0.98), rgba(30, 36, 44, 0.98));
+}
+:root[data-theme='dark'] .dock__btn:not(.dock__item.is-active .dock__btn) {
+  background: var(--btn-face);
+}
+
+/* ícones de aplicativo (cabeçalhos das telas) com vidro */
+.app-head__icon,
+.topbar__home-icon,
+.settings__icon,
+.contact__big-icon {
+  position: relative;
+  background: radial-gradient(120% 120% at 50% 0%, #a9ddff 0%, var(--wii-blue) 55%, var(--wii-blue-strong) 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(0, 60, 130, 0.25), 0 0 0 3px #fff, 0 0 0 4px rgba(150, 168, 190, 0.4), 0 10px 18px -8px var(--wii-glow);
+}
+.app-head__icon::after,
+.topbar__home-icon::after,
+.settings__icon::after,
+.contact__big-icon::after {
+  content: '';
+  position: absolute;
+  inset: 3px 6px 50% 6px;
+  border-radius: 12px 12px 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+  pointer-events: none;
+}
+
+/* moldura do avatar: canal "Mii" */
+.avatar-frame {
+  border: 0;
+  box-shadow: 0 0 0 6px #fff, 0 0 0 7px rgba(150, 168, 190, 0.5), 0 0 0 10px rgba(255, 255, 255, 0.6), 0 18px 30px -14px rgba(10, 80, 160, 0.6);
+  background: radial-gradient(90% 75% at 50% 25%, #e6f5ff 0%, #9fd6ff 45%, #3ea7f5 100%);
+}
+
+/* ---------- ESTRELA DOURADA ---------- */
+.decor__star {
+  width: min(210px, 88%);
+  animation: star-float 4.2s ease-in-out infinite;
+}
+.decor__star--img {
+  object-fit: contain;
+  max-height: 220px;
+}
+@keyframes star-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+.decor__orb {
+  display: none;
+}
+.decor__spark {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px rgba(255, 210, 40, 0.9));
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.decor__spark--a {
+  top: 14%;
+  right: 14%;
+}
+.decor__spark--b {
+  bottom: 18%;
+  left: 16%;
+  width: 11px;
+  height: 11px;
+  animation-delay: -0.8s;
+}
+.decor__spark--c {
+  top: 30%;
+  left: 10%;
+  width: 9px;
+  height: 9px;
+  animation-delay: -1.6s;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* ---------- PONTEIRO ---------- */
+html.wii-pointer,
+html.wii-pointer * {
+  cursor: none !important;
+}
+
+.pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.15s;
+}
+.pointer.is-visible {
+  opacity: 1;
+}
+.pointer__hand {
+  transform-origin: 21px 4px;
+  filter: drop-shadow(0 3px 3px rgba(0, 30, 70, 0.35));
+  transition: transform 0.18s var(--spring);
+}
+.pointer__hand svg {
+  display: block;
+}
+.pointer.is-over .pointer__hand {
+  transform: rotate(-8deg) scale(1.06);
+}
+.pointer.is-press .pointer__hand {
+  transform: rotate(-4deg) scale(0.86);
+  transition-duration: 0.08s;
+}
+
+/* destaque azul "iluminado pelo ponteiro" nos elementos clicáveis */
+.wii-pointer .is-pointed:not(.game-card):not(.dock__item) {
+  outline: 3px solid var(--wii-blue) !important;
+  outline-offset: 3px;
+  filter: drop-shadow(0 0 9px var(--wii-glow));
+  border-radius: var(--pointed-radius, 14px);
+}
+.wii-pointer .btn.is-pointed,
+.wii-pointer .filter.is-pointed,
+.wii-pointer .link-more.is-pointed,
+.wii-pointer .back-link.is-pointed {
+  --pointed-radius: 999px;
+}
+.wii-pointer .round-btn.is-pointed,
+.wii-pointer .hero__avatar-badge.is-pointed,
+.wii-pointer .hint-key.is-pointed {
+  --pointed-radius: 50%;
+}
+.wii-pointer .dock__item.is-pointed {
+  outline: none;
+}
+.wii-pointer .dock__item.is-pointed .dock__btn {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 rgba(140, 155, 175, 0.35), 0 0 0 1px rgba(0, 90, 170, 0.4), 0 0 0 5px var(--wii-blue), 0 0 0 8px rgba(255, 255, 255, 0.9),
+    0 0 24px 8px var(--wii-glow);
+}
+.wii-pointer .dock__item.is-active.is-pointed .dock__btn {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 0 0 5px #fff, 0 0 0 8px var(--wii-blue), 0 0 28px 10px var(--wii-glow);
+}
+
+/* celular: dock mais compacto, mesmo estilo */
+@media (max-width: 860px) {
+  .dock__btn {
+    width: 46px;
+    height: 46px;
+    box-shadow: inset 0 2px 0 #fff, inset 0 -2px 0 rgba(140, 155, 175, 0.35), 0 0 0 1px rgba(150, 168, 190, 0.55), 0 0 0 3px rgba(255, 255, 255, 0.85), 0 6px 10px -6px rgba(20, 60, 110, 0.5);
+  }
+  .dock__item.is-active .dock__btn {
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 0 0 3px #fff, 0 0 0 5px rgba(42, 166, 255, 0.45), 0 0 16px 4px var(--wii-glow);
+  }
+  .decor__star {
+    width: 150px;
+  }
+}
+@media (max-height: 840px) and (min-width: 861px) {
+  .dock__btn {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+:root[data-motion='reduced'] .decor__star,
+:root[data-motion='reduced'] .decor__spark,
+:root[data-motion='reduced'] .game-card {
+  animation: none !important;
+}
+
+/* espaço extra no carrossel para o brilho de seleção não ser cortado */
+.carousel__track {
+  padding: 26px 22px 30px;
+  margin: -18px -22px -18px;
+  scroll-padding-inline: 22px;
+}
+
+/* avatar em imagem (Mii enviado pelo Caio) */
+img.avatar-frame__img {
+  transform: none;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.about__mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
