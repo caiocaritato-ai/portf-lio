@@ -1,5 +1,7 @@
 # My Creative System — portfólio de Caio Caritato
 
+**No ar:** https://portf-lio-cyan.vercel.app
+
 Portfólio interativo inspirado nos menus de consoles portáteis/de mesa.
 Feito com React + TypeScript + Vite, sem bibliotecas de UI.
 
