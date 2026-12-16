@@ -19,15 +19,29 @@ export const ProjectCard = forwardRef<HTMLAnchorElement, Props>(function Project
   const { launch } = useLaunch()
   const coverRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const { reducedMotion } = useSettings()
+  const { motion } = useSettings()
   const href = `/projetos/${project.slug}`
 
   // Prévia em vídeo: toca sem som ao passar o mouse (ou ao focar pelo teclado) e volta ao início ao sair.
+  // Como só começa por ação da pessoa, ela toca mesmo com animações reduzidas no sistema;
+  // fica desligada apenas se a pessoa escolher "Animações: Reduzidas" nas Configurações do site.
   // Em telas de toque não existe "passar o mouse", então o card mostra só a capa e o selo de vídeo.
   const startPreview = () => {
     const v = videoRef.current
-    if (!v || reducedMotion || !window.matchMedia('(hover: hover)').matches) return
-    v.play().catch(() => {})
+    if (!v || motion === 'reduced' || !window.matchMedia('(hover: hover)').matches) return
+    // Navegadores só deixam o vídeo começar sozinho se ele estiver mudo de forma explícita
+    v.muted = true
+    v.defaultMuted = true
+    v.setAttribute('muted', '')
+    v.playsInline = true
+    const attempt = v.play()
+    if (attempt) {
+      attempt.catch(() => {
+        // Se a primeira tentativa falhar (vídeo ainda carregando), tenta de novo quando houver dados
+        v.addEventListener('canplay', () => v.play().catch(() => {}), { once: true })
+        v.load()
+      })
+    }
   }
   const stopPreview = () => {
     const v = videoRef.current
@@ -74,7 +88,7 @@ export const ProjectCard = forwardRef<HTMLAnchorElement, Props>(function Project
             muted
             loop
             playsInline
-            preload="none"
+            preload="metadata"
             aria-hidden="true"
             tabIndex={-1}
             onPlaying={(e) => e.currentTarget.classList.add('is-playing')}
