@@ -394,3 +394,47 @@ img.avatar-frame__img {
   object-fit: cover;
   object-position: 50% 20%;
 }
+
+/* ---------- prévia em vídeo nos cards ---------- */
+.game-card__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.game-card__video.is-playing {
+  opacity: 1;
+}
+.game-card__video-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(10, 20, 30, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- vídeo na página do projeto ---------- */
+.piece__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background: #000;
+  box-shadow: var(--shadow-card);
+}

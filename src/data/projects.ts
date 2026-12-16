@@ -26,6 +26,8 @@ export interface Piece {
   shape: 'wide' | 'tall' | 'square'
   /** Etiquetas usadas para filtrar a Galeria */
   tags?: GalleryTag[]
+  /** Se a peça for um vídeo: caminho do .mp4 (o `src` vira a imagem de capa do player) */
+  video?: string
 }
 
 export type GalleryTag = 'Peças publicitárias' | 'Manipulação' | 'Composição' | 'Estudo de cor' | 'Mockups'
@@ -43,6 +45,8 @@ export interface Project {
   cover: string
   /** Ajusta o recorte da capa (CSS object-position) */
   coverPosition?: string
+  /** Vídeo curto, leve e sem som que toca no card quando o mouse passa por cima */
+  previewVideo?: string
   /** Cor de apoio usada na página do projeto */
   accent: string
   /** Aviso exibido no topo da página (marcas, fan art etc.) */
@@ -64,6 +68,44 @@ const FAN_ART_DISCLAIMER =
   'Projeto autoral, sem fins comerciais. As fotografias dos atletas pertencem aos seus respectivos autores.'
 
 export const projects: Project[] = [
+  {
+    slug: 'stone',
+    title: 'Stone',
+    label: 'Vídeo · Central de BUGS',
+    category: 'Trabalhos Acadêmicos',
+    classification: 'Acadêmico',
+    year: '2026',
+    summary: 'Vídeo de employer branding que apresenta a Stone a universitários com a linguagem de uma interface de computador.',
+    cover: '/images/projects/stone/capa.webp',
+    coverPosition: '50% 50%',
+    previewVideo: '/videos/stone/central-de-bugs-previa.mp4',
+    accent: '#1d7a46',
+    disclaimer: 'Projeto acadêmico (Projeto Integrado). Não é uma campanha oficial nem foi encomendado pela marca.',
+    context:
+      'Trabalho acadêmico de planejamento de comunicação para a Stone, previsto para 2027 e 2028. Uma das frentes do briefing era o Employer Branding: a Stone queria entrar no radar de carreira dos universitários antes mesmo da busca por estágio, e ser lembrada não só pelas maquininhas, mas como um lugar para aprender, assumir responsabilidades e se desenvolver rápido.',
+    objective:
+      'Traduzir o posicionamento da Stone como marca empregadora, “É pra quem faz”, em uma peça curta e próxima da linguagem do público universitário.',
+    concept: {
+      title: 'Central de BUGS: “Erro? Não. É processo.”',
+      text: 'O vídeo usa a estética de uma interface de computador antiga, com janelas, botão de START e barras de carregamento, para mostrar o desenvolvimento profissional como algo em andamento: habilidades em desenvolvimento, oportunidades encontradas e o erro tratado como parte do caminho. O encerramento traz a assinatura “Stone. É pra quem faz.”',
+    },
+    development: [
+      'Animação de 20 segundos em formato horizontal, construída em telas sequenciais: a tela de início, duas etapas de “carregando” sobre imagens de pessoas trabalhando, a janela PROCESSO.EXE e o encerramento com a marca.',
+      'Fotografias do banco gratuito Pexels e trilha sonora de banco de música.',
+    ],
+    pieces: [
+      {
+        src: '/images/projects/stone/capa.webp',
+        video: '/videos/stone/central-de-bugs.mp4',
+        caption: 'Vídeo — Central de BUGS (20 s, com som)',
+        shape: 'wide',
+      },
+    ],
+    tools: ['Adobe After Effects', 'Adobe Photoshop', 'Claude (apoio na criação de imagens)'],
+    credits:
+      'Projeto em grupo (Projeto Integrado). Caio Caritato: participação na criação do conceito criativo; animação e edição de todo o vídeo no After Effects.',
+    process: [],
+  },
   {
     slug: 'heineken',
     title: 'Heineken',
@@ -136,7 +178,7 @@ export const projects: Project[] = [
     cover: '/images/projects/magnolia/outdoor.webp',
     coverPosition: '55% 60%',
     accent: '#1f5fd1',
-    disclaimer: 'Projeto acadêmico, desenvolvido como exercício. Não é uma campanha oficial da escola de samba.',
+    disclaimer: 'Projeto acadêmico (Projeto Integrado). Não é uma campanha oficial da escola de samba.',
     context:
       'O desafio era desenvolver uma campanha para a escola de samba Magnólia. A partir da pesquisa sobre a escola, percebemos que sua atuação ia além do Carnaval, com projetos sociais voltados para crianças.',
     objective: 'Mostrar que a Magnólia também está presente na comunidade e atua para além dos desfiles.',
@@ -152,7 +194,7 @@ export const projects: Project[] = [
       { src: '/images/projects/magnolia/outdoor.webp', caption: 'Outdoor — “Muito mais que Carnaval”', shape: 'wide', tags: ['Peças publicitárias', 'Composição'] },
     ],
     tools: ['Adobe Photoshop'],
-    credits: 'Projeto em grupo. Caio Caritato: direção visual.',
+    credits: 'Projeto em grupo (Projeto Integrado). Caio Caritato: direção visual.',
     process: [],
   },
   {
@@ -180,37 +222,6 @@ export const projects: Project[] = [
     ],
     tools: ['Adobe Photoshop'],
     credits: 'Caio Caritato — criação e execução.',
-    process: [],
-  },
-  {
-    slug: 'mcdonalds',
-    title: "McDonald's",
-    label: 'Peça Publicitária',
-    category: 'Trabalhos Acadêmicos',
-    classification: 'Acadêmico',
-    year: '2025',
-    summary: 'Flyer promocional que comunica uma oferta de forma simples, rápida e descontraída.',
-    cover: '/images/projects/mcdonalds/flyer.webp',
-    coverPosition: '50% 60%',
-    accent: '#d9480f',
-    disclaimer: BRAND_DISCLAIMER,
-    context:
-      "O desafio foi criar uma peça promocional para o McDonald's, destacando uma oferta de maneira simples e chamativa.",
-    objective:
-      'Exercício de harmonia de cores: criar a peça a partir de uma paleta definida no Adobe Color. Por isso as cores não seguem necessariamente as oficiais da marca.',
-    concept: {
-      title: '“Economéqui — Menu do Méqui que compensa demais”',
-      text: 'Reforçar a proposta de um menu que “compensa demais”.',
-    },
-    development: [
-      'Na direção de arte, a ideia de economia é comunicada de forma descontraída, com uma composição que dá destaque aos produtos e ao preço da oferta.',
-      'O resultado foi um flyer pensado para comunicar rapidamente a promoção.',
-    ],
-    pieces: [
-      { src: '/images/projects/mcdonalds/flyer.webp', caption: 'Flyer — Economéqui', shape: 'wide', tags: ['Peças publicitárias'] },
-    ],
-    tools: ['Adobe Photoshop'],
-    credits: 'Projeto individual — Caio Caritato.',
     process: [],
   },
   {
@@ -314,6 +325,10 @@ export function getProject(slug: string | undefined) {
 // Ajusta os caminhos das imagens para o local onde o site estiver hospedado
 for (const p of projects) {
   p.cover = asset(p.cover)
-  p.pieces.forEach((pc) => (pc.src = asset(pc.src)))
+  if (p.previewVideo) p.previewVideo = asset(p.previewVideo)
+  p.pieces.forEach((pc) => {
+    pc.src = asset(pc.src)
+    if (pc.video) pc.video = asset(pc.video)
+  })
   p.process.forEach((pc) => (pc.src = asset(pc.src)))
 }

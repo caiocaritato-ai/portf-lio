@@ -23,7 +23,8 @@ export function Gallery() {
 
   const all = useMemo(
     () => [
-      ...projects.flatMap((p) => p.pieces.map((pc) => ({ ...pc, project: p.title, slug: p.slug as string | null }))),
+      // vídeos ficam de fora da Galeria: ela mostra imagens, e o vídeo toca na página do projeto
+      ...projects.flatMap((p) => p.pieces.filter((pc) => !pc.video).map((pc) => ({ ...pc, project: p.title, slug: p.slug as string | null }))),
       ...extras.map((e) => ({ ...e, project: 'Estudo', slug: null })),
     ],
     [],

@@ -17,7 +17,9 @@ export function ProjectDetail() {
   const idx = projects.indexOf(project)
   const next = projects[(idx + 1) % projects.length]
   const prev = projects[(idx - 1 + projects.length) % projects.length]
-  const lightboxItems = project.pieces.map((p) => ({ src: p.src, caption: p.caption, meta: project.title }))
+  // Só as imagens entram na visualização ampliada; vídeos tocam no próprio player
+  const imagePieces = project.pieces.filter((p) => !p.video)
+  const lightboxItems = imagePieces.map((p) => ({ src: p.src, caption: p.caption, meta: project.title }))
   let n = 0
   const num = () => String(++n).padStart(2, '0')
   // Seções sem conteúdo só aparecem (com o aviso "A preencher") enquanto SHOW_PENDING_HINTS estiver ligado
@@ -108,10 +110,14 @@ export function ProjectDetail() {
           </h2>
           <div className={`pieces__grid pieces__grid--${project.pieces.length === 1 ? 'single' : 'multi'}`}>
             {project.pieces.map((p, i) => (
-              <figure key={p.src} className={`piece piece--${p.shape}`}>
-                <button type="button" className="piece__btn" onClick={() => setOpen(i)} aria-label={`Ampliar: ${p.caption}`}>
-                  <img src={p.src} alt={p.caption} loading="lazy" decoding="async" />
-                </button>
+              <figure key={p.src + i} className={`piece piece--${p.shape}`}>
+                {p.video ? (
+                  <video className="piece__video" src={p.video} poster={p.src} controls playsInline preload="metadata" aria-label={p.caption} />
+                ) : (
+                  <button type="button" className="piece__btn" onClick={() => setOpen(imagePieces.indexOf(p))} aria-label={`Ampliar: ${p.caption}`}>
+                    <img src={p.src} alt={p.caption} loading="lazy" decoding="async" />
+                  </button>
+                )}
                 <figcaption>{p.caption}</figcaption>
               </figure>
             ))}
