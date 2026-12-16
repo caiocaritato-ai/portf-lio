@@ -38,7 +38,7 @@ export const profile = {
    * Enquanto for `null`, o site desenha a estrela dourada original (src/components/DecorStar.tsx).
    * Para usar outra imagem: salve em /public/images/decor/ e informe o caminho aqui.
    */
-  decorImage: null as string | null,
+  decorImage: '/images/decor/estrela.webp' as string | null,
 
   /** Foto real usada na página "Sobre mim". Extraída do portfólio em PDF — substitua por uma versão em alta. */
   photo: '/images/profile/profile-photo.webp',
