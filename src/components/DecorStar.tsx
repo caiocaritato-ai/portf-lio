@@ -1,25 +1,25 @@
 import { profile } from '../data/profile'
 
 /**
- * Elemento decorativo: estrela amarela 3D, gordinha e brilhante, com flutuação discreta.
- * Desenho original gerado por código (sem rosto/personagem).
+ * Elemento decorativo: estrela de vidro (branca e azulada, translúcida), com flutuação discreta.
+ * Fica em segundo plano para não disputar atenção com o avatar e o texto.
+ * Desenho original gerado por código.
  *
  * Para usar outra imagem no lugar, defina `decorImage` em src/data/profile.ts.
  */
 
-// Estrela de 5 pontas com pontas e "cantos internos" arredondados.
-// INNER mais alto = pontas mais grossas (visual mais fofo e volumoso).
+// Estrela de 5 pontas com pontas e cantos internos arredondados
 const CX = 120
 const CY = 126
-const OUTER = 104
-const INNER = 56
-const TIP_ROUND = 0.2 // quanto arredondar as pontas (0–0,5)
-const VALLEY_ROUND = 0.32 // quanto arredondar os cantos internos
+const OUTER = 100
+const INNER = 50
+const TIP_ROUND = 0.2
+const VALLEY_ROUND = 0.3
 
-function starPath() {
+function starPath(outer = OUTER, inner = INNER) {
   const pts: { x: number; y: number }[] = []
   for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? OUTER : INNER
+    const r = i % 2 === 0 ? outer : inner
     const a = (-90 + i * 36) * (Math.PI / 180)
     pts.push({ x: CX + Math.cos(a) * r, y: CY + Math.sin(a) * r })
   }
@@ -36,6 +36,7 @@ function starPath() {
   return d + 'Z'
 }
 const STAR = starPath()
+const STAR_INNER = starPath(OUTER * 0.72, INNER * 0.72)
 
 export function DecorStar() {
   return (
@@ -45,45 +46,38 @@ export function DecorStar() {
       ) : (
         <svg viewBox="0 0 240 240" className="decor__star">
           <defs>
-            {/* corpo: amarelo vivo com luz no alto à esquerda */}
-            <radialGradient id="star-body" cx="38%" cy="30%" r="78%">
-              <stop offset="0" stopColor="#fffbc2" />
-              <stop offset=".22" stopColor="#fff35a" />
-              <stop offset=".55" stopColor="#ffe100" />
-              <stop offset=".85" stopColor="#f5c400" />
-              <stop offset="1" stopColor="#e3a400" />
-            </radialGradient>
-            {/* sombra suave na parte de baixo para dar volume */}
-            <linearGradient id="star-shade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset=".45" stopColor="#c98a00" stopOpacity="0" />
-              <stop offset="1" stopColor="#c98a00" stopOpacity=".38" />
+            <linearGradient id="glass-fill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="var(--star-a)" />
+              <stop offset="1" stopColor="var(--star-b)" />
             </linearGradient>
-            <radialGradient id="star-spec" cx="50%" cy="50%" r="50%">
+            <linearGradient id="glass-inner" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fff" stopOpacity=".7" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="glass-shade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset=".5" stopColor="#7fa6cf" stopOpacity="0" />
+              <stop offset="1" stopColor="#7fa6cf" stopOpacity=".28" />
+            </linearGradient>
+            <radialGradient id="glass-spec" cx="50%" cy="50%" r="50%">
               <stop offset="0" stopColor="#fff" stopOpacity=".95" />
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </radialGradient>
-            <filter id="star-shadow" x="-30%" y="-30%" width="160%" height="170%">
-              <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#a86e00" floodOpacity=".32" />
+            <filter id="glass-shadow" x="-30%" y="-30%" width="160%" height="170%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#1e5fa8" floodOpacity=".2" />
             </filter>
-            <filter id="star-blur" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="6" />
-            </filter>
-            <clipPath id="star-clip">
+            <clipPath id="glass-clip">
               <path d={STAR} />
             </clipPath>
           </defs>
 
-          {/* brilho em volta */}
-          <path d={STAR} fill="#ffe14d" opacity=".35" filter="url(#star-blur)" transform="translate(0 4)" />
-
-          <g filter="url(#star-shadow)">
-            <path d={STAR} fill="url(#star-body)" stroke="#e8a900" strokeWidth="2.5" strokeLinejoin="round" />
+          <g filter="url(#glass-shadow)">
+            <path d={STAR} fill="url(#glass-fill)" stroke="var(--star-stroke)" strokeWidth="5" strokeLinejoin="round" />
           </g>
-          <g clipPath="url(#star-clip)">
-            <rect x="0" y="0" width="240" height="240" fill="url(#star-shade)" />
-            {/* reflexos especulares */}
-            <ellipse cx="92" cy="82" rx="30" ry="18" transform="rotate(-28 92 82)" fill="url(#star-spec)" />
-            <ellipse cx="62" cy="118" rx="10" ry="5" transform="rotate(-18 62 118)" fill="#fff" opacity=".55" />
+          <g clipPath="url(#glass-clip)">
+            <rect width="240" height="240" fill="url(#glass-shade)" />
+            {/* chanfro interno, como vidro moldado */}
+            <path d={STAR_INNER} fill="url(#glass-inner)" opacity=".55" />
+            <ellipse cx="96" cy="84" rx="26" ry="14" transform="rotate(-28 96 84)" fill="url(#glass-spec)" />
           </g>
         </svg>
       )}
