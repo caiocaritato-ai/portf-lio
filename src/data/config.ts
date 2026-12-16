@@ -4,4 +4,4 @@
  */
 export const SHOW_PENDING_HINTS = false
 
-export const SYSTEM_NAME = 'My Creative System'
+export const SYSTEM_NAME = 'Portfólio Caio Caritato'

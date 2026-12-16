@@ -1,4 +1,4 @@
-# My Creative System — portfólio de Caio Caritato
+# Portfólio Caio Caritato
 
 **No ar:** https://portf-lio-cyan.vercel.app
 
