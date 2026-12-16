@@ -34,6 +34,12 @@ function Shell() {
   const location = useLocation()
   const navigate = useNavigate()
   const [settingsOpen, setSettingsOpen] = useState(false)
+  // "Interface ligando": animação de entrada só ao abrir o site (não a cada troca de tela)
+  const [booting, setBooting] = useState(true)
+  useEffect(() => {
+    const t = window.setTimeout(() => setBooting(false), 1300)
+    return () => window.clearTimeout(t)
+  }, [])
   const openSettings = useCallback(() => setSettingsOpen(true), [])
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
 
@@ -60,7 +66,7 @@ function Shell() {
   const isHome = location.pathname === '/'
 
   return (
-    <div className={`system${isHome ? ' system--home' : ''}`}>
+    <div className={`system${isHome ? ' system--home' : ''}${booting ? ' is-booting' : ''}`}>
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
