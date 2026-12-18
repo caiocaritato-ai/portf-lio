@@ -77,6 +77,67 @@ const FAN_ART_DISCLAIMER =
 
 export const projects: Project[] = [
   {
+    slug: 'heineken',
+    title: 'Heineken',
+    label: 'Campanha Copa 2026',
+    category: 'Trabalhos Acadêmicos',
+    classification: 'Acadêmico',
+    year: '2025',
+    summary: 'Campanha simulada para a Copa do Mundo de 2026, sem usar símbolos oficiais do torneio.',
+    cover: '/images/projects/heineken/outdoor.webp',
+    coverPosition: '30% 50%',
+    accent: '#1f8a3b',
+    disclaimer: BRAND_DISCLAIMER,
+    context:
+      'Neste trabalho, o desafio foi criar uma simulação de campanha da Heineken para a Copa do Mundo de 2026. Como a marca não era patrocinadora oficial do evento, a campanha não poderia utilizar elementos oficiais da competição, como a taça ou a bola da Copa.',
+    objective:
+      'Relacionar a Heineken ao universo do futebol sem depender dos símbolos oficiais da competição.',
+    concept: {
+      title: '“Clássicos ao lado de clássicos”',
+      text: 'Aproximar a tradição da marca de elementos igualmente clássicos do futebol.',
+    },
+    development: [
+      'Na primeira peça, a bola e a taça oficiais foram substituídas por uma bola de futebol clássica e uma medalha, criando uma associação com a história e a tradição do esporte. A peça foi pensada para veiculação em outdoor.',
+      'Na segunda, a mesma ideia foi levada para o contexto da torcida: diferentes camisas e pessoas reunidas representam os clássicos do futebol ao lado de um clássico da cerveja. A peça foi pensada para as redes sociais.',
+    ],
+    pieces: [
+      { src: '/images/projects/heineken/outdoor.webp', caption: 'Peça 1 — Outdoor', shape: 'wide', tags: ['Peças publicitárias'] },
+      { src: '/images/projects/heineken/social.webp', caption: 'Peça 2 — Redes sociais', shape: 'square', tags: ['Peças publicitárias'] },
+    ],
+    tools: ['Adobe Photoshop'],
+    credits: 'Conceito desenvolvido em dupla. Montagem e execução de todas as peças: Caio Caritato.',
+    process: [],
+  },
+  {
+    slug: 'ruffles',
+    title: 'Ruffles',
+    label: 'Estudo de cor',
+    category: 'Trabalhos Acadêmicos',
+    classification: 'Acadêmico',
+    year: '2025',
+    summary: 'Peça construída a partir de uma harmonia de divisão complementar definida no Adobe Color.',
+    cover: '/images/projects/ruffles/peca.webp',
+    coverPosition: '50% 55%',
+    accent: '#1530e0',
+    disclaimer: BRAND_DISCLAIMER,
+    context:
+      'O desafio era criar uma peça utilizando uma harmonia de cores definida pelo Adobe Color, trabalhando obrigatoriamente com três cores da paleta escolhida.',
+    objective: 'Concluir o trabalho aplicando uma harmonia de cores definida no Adobe Color. A escolhida foi a divisão complementar.',
+    concept: {
+      title: '“A vida acontece em ondas”',
+      text: 'Para a Ruffles, a escolha foi a harmonia de divisão complementar, partindo do azul, amarelo e laranja. A partir dessas cores, a composição busca movimento e remete visualmente às ondas, conectando a estética da peça ao conceito.',
+    },
+    development: [
+      'Para reforçar a ideia, o próprio texto foi construído em curvas, fazendo com que a tipografia acompanhe o movimento do fundo em vez de funcionar apenas como informação. Assim, o conceito também aparece na construção visual da peça.',
+    ],
+    pieces: [
+      { src: '/images/projects/ruffles/peca.webp', caption: '“A vida acontece em ondas — Viva essa onda”', shape: 'wide', tags: ['Estudo de cor', 'Peças publicitárias'] },
+    ],
+    tools: ['Adobe Photoshop', 'Adobe Color'],
+    credits: 'Projeto individual — Caio Caritato.',
+    process: [],
+  },
+  {
     slug: 'grag-queen',
     title: 'Grag Queen',
     label: 'Campanha GREGORY',
@@ -87,7 +148,6 @@ export const projects: Project[] = [
     cover: '/images/projects/grag-queen/capa.webp',
     cardCover: '/images/projects/grag-queen/capa-card.webp',
     coverPosition: '50% 0%',
-    previewVideo: '/videos/grag-queen/previa.mp4',
     accent: '#6a24b8',
     disclaimer:
       'Projeto acadêmico (Projeto Integrado). Não é uma campanha oficial da artista nem da gravadora. O álbum GREGORY é uma proposta do grupo. As pessoas nas imagens e nos vídeos foram geradas por IA e representam a artista.',
@@ -182,67 +242,6 @@ export const projects: Project[] = [
     tools: ['Adobe After Effects', 'Adobe Photoshop', 'Claude (apoio na criação de imagens)'],
     credits:
       'Projeto em grupo (Projeto Integrado). Caio Caritato: participação na criação do conceito criativo; animação e edição de todo o vídeo no After Effects.',
-    process: [],
-  },
-  {
-    slug: 'heineken',
-    title: 'Heineken',
-    label: 'Campanha Copa 2026',
-    category: 'Trabalhos Acadêmicos',
-    classification: 'Acadêmico',
-    year: '2025',
-    summary: 'Campanha simulada para a Copa do Mundo de 2026, sem usar símbolos oficiais do torneio.',
-    cover: '/images/projects/heineken/outdoor.webp',
-    coverPosition: '30% 50%',
-    accent: '#1f8a3b',
-    disclaimer: BRAND_DISCLAIMER,
-    context:
-      'Neste trabalho, o desafio foi criar uma simulação de campanha da Heineken para a Copa do Mundo de 2026. Como a marca não era patrocinadora oficial do evento, a campanha não poderia utilizar elementos oficiais da competição, como a taça ou a bola da Copa.',
-    objective:
-      'Relacionar a Heineken ao universo do futebol sem depender dos símbolos oficiais da competição.',
-    concept: {
-      title: '“Clássicos ao lado de clássicos”',
-      text: 'Aproximar a tradição da marca de elementos igualmente clássicos do futebol.',
-    },
-    development: [
-      'Na primeira peça, a bola e a taça oficiais foram substituídas por uma bola de futebol clássica e uma medalha, criando uma associação com a história e a tradição do esporte. A peça foi pensada para veiculação em outdoor.',
-      'Na segunda, a mesma ideia foi levada para o contexto da torcida: diferentes camisas e pessoas reunidas representam os clássicos do futebol ao lado de um clássico da cerveja. A peça foi pensada para as redes sociais.',
-    ],
-    pieces: [
-      { src: '/images/projects/heineken/outdoor.webp', caption: 'Peça 1 — Outdoor', shape: 'wide', tags: ['Peças publicitárias'] },
-      { src: '/images/projects/heineken/social.webp', caption: 'Peça 2 — Redes sociais', shape: 'square', tags: ['Peças publicitárias'] },
-    ],
-    tools: ['Adobe Photoshop'],
-    credits: 'Conceito desenvolvido em dupla. Montagem e execução de todas as peças: Caio Caritato.',
-    process: [],
-  },
-  {
-    slug: 'ruffles',
-    title: 'Ruffles',
-    label: 'Estudo de cor',
-    category: 'Trabalhos Acadêmicos',
-    classification: 'Acadêmico',
-    year: '2025',
-    summary: 'Peça construída a partir de uma harmonia de divisão complementar definida no Adobe Color.',
-    cover: '/images/projects/ruffles/peca.webp',
-    coverPosition: '50% 55%',
-    accent: '#1530e0',
-    disclaimer: BRAND_DISCLAIMER,
-    context:
-      'O desafio era criar uma peça utilizando uma harmonia de cores definida pelo Adobe Color, trabalhando obrigatoriamente com três cores da paleta escolhida.',
-    objective: 'Concluir o trabalho aplicando uma harmonia de cores definida no Adobe Color. A escolhida foi a divisão complementar.',
-    concept: {
-      title: '“A vida acontece em ondas”',
-      text: 'Para a Ruffles, a escolha foi a harmonia de divisão complementar, partindo do azul, amarelo e laranja. A partir dessas cores, a composição busca movimento e remete visualmente às ondas, conectando a estética da peça ao conceito.',
-    },
-    development: [
-      'Para reforçar a ideia, o próprio texto foi construído em curvas, fazendo com que a tipografia acompanhe o movimento do fundo em vez de funcionar apenas como informação. Assim, o conceito também aparece na construção visual da peça.',
-    ],
-    pieces: [
-      { src: '/images/projects/ruffles/peca.webp', caption: '“A vida acontece em ondas — Viva essa onda”', shape: 'wide', tags: ['Estudo de cor', 'Peças publicitárias'] },
-    ],
-    tools: ['Adobe Photoshop', 'Adobe Color'],
-    credits: 'Projeto individual — Caio Caritato.',
     process: [],
   },
   {
