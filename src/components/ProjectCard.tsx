@@ -73,7 +73,7 @@ export const ProjectCard = forwardRef<HTMLAnchorElement, Props>(function Project
     >
       <div className="game-card__cover" ref={coverRef}>
         <img
-          src={project.cover}
+          src={project.cardCover ?? project.cover}
           alt=""
           loading="lazy"
           decoding="async"

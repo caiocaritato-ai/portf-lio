@@ -226,6 +226,48 @@
 .pieces__grid--single .piece--tall {
   grid-column: 2 / span 4;
 }
+/* largura escolhida à mão no projects.ts (campo `cols`) */
+@media (min-width: 901px) {
+  .pieces__grid.pieces__grid--multi .piece.piece--cols-2.piece--cols-2.piece--cols-2 {
+    grid-column: span 2;
+  }
+  .pieces__grid.pieces__grid--multi .piece.piece--cols-3.piece--cols-3.piece--cols-3 {
+    grid-column: span 3;
+  }
+  .pieces__grid.pieces__grid--multi .piece.piece--cols-4.piece--cols-4.piece--cols-4 {
+    grid-column: span 4;
+  }
+  .pieces__grid.pieces__grid--multi .piece.piece--cols-6.piece--cols-6.piece--cols-6 {
+    grid-column: span 6;
+  }
+  /* peça quadrada em destaque: centralizada, sozinha na linha */
+  .pieces__grid.pieces__grid--multi .piece--square.piece--cols-4.piece--cols-4.piece--cols-4.piece--cols-4 {
+    grid-column: 2 / span 4;
+  }
+  /* vídeo horizontal ao lado de um vertical: centraliza na altura */
+  .piece--cols-4:has(.piece__video) {
+    align-self: center;
+  }
+}
+.pieces__text {
+  max-width: 72ch;
+  color: var(--ink-2);
+  font-size: 1.02rem;
+}
+/* desdobramentos menores, discretos, no fim da página */
+.pieces--extras {
+  gap: 12px;
+  padding-top: 26px;
+  border-top: 3px solid var(--stroke);
+}
+.pieces__extras-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.pieces--extras figcaption {
+  font-size: 0.82rem;
+}
 .piece__btn {
   display: block;
   width: 100%;

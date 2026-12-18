@@ -28,6 +28,8 @@ export interface Piece {
   tags?: GalleryTag[]
   /** Se a peça for um vídeo: caminho do .mp4 (o `src` vira a imagem de capa do player) */
   video?: string
+  /** Opcional: largura em colunas (de 6) na página do projeto, quando o layout automático não servir */
+  cols?: 2 | 3 | 4 | 6
 }
 
 export type GalleryTag = 'Peças publicitárias' | 'Manipulação' | 'Composição' | 'Estudo de cor' | 'Mockups'
@@ -43,6 +45,8 @@ export interface Project {
   /** Até ~90 caracteres: aparece no card */
   summary: string
   cover: string
+  /** Opcional: versão da capa só para o card, quando o selo cobrir algo importante */
+  cardCover?: string
   /** Ajusta o recorte da capa (CSS object-position) */
   coverPosition?: string
   /** Vídeo curto, leve e sem som que toca no card quando o mouse passa por cima */
@@ -58,8 +62,12 @@ export interface Project {
   pieces: Piece[]
   tools: string[] | null
   credits: string | null
-  /** Material de processo (rascunhos, referências, versões). Ainda vazio em todos. */
+  /** Material de processo (rascunhos, referências, versões). Aparece na seção "Processo". */
   process: Piece[]
+  /** Texto que acompanha as imagens de processo */
+  processText?: string
+  /** Desdobramentos menores, mostrados com discrição no fim da página ("Mais da campanha") */
+  extras?: Piece[]
 }
 
 const BRAND_DISCLAIMER =
@@ -68,6 +76,76 @@ const FAN_ART_DISCLAIMER =
   'Projeto autoral, sem fins comerciais. As fotografias dos atletas pertencem aos seus respectivos autores.'
 
 export const projects: Project[] = [
+  {
+    slug: 'grag-queen',
+    title: 'Grag Queen',
+    label: 'Campanha GREGORY',
+    category: 'Trabalhos Acadêmicos',
+    classification: 'Acadêmico',
+    year: '2026',
+    summary: 'Campanha que usa o pôr do sol para apresentar as duas versões de uma mesma artista.',
+    cover: '/images/projects/grag-queen/capa.webp',
+    cardCover: '/images/projects/grag-queen/capa-card.webp',
+    coverPosition: '50% 0%',
+    previewVideo: '/videos/grag-queen/previa.mp4',
+    accent: '#6a24b8',
+    disclaimer:
+      'Projeto acadêmico (Projeto Integrado). Não é uma campanha oficial da artista nem da gravadora. O álbum GREGORY é uma proposta do grupo. As pessoas nas imagens e nos vídeos foram geradas por IA e representam a artista.',
+    context:
+      'Grag Queen venceu o Queen of the Universe e apresenta o Drag Race Brasil, mas quer ser reconhecida como cantora. O projeto partiu de uma conversa com a artista e de 12 entrevistas com consumidores de pop, fãs e não fãs. O talento dela era reconhecido, mas não bastava para que continuassem ouvindo. Resumimos assim: ela chega, mas não fica.',
+    objective:
+      'Transformar reconhecimento em vínculo: fazer o público se enxergar na história da artista, e não apenas admirar seu talento.',
+    concept: {
+      title: '“Existem versões nossas que só aparecem depois do pôr do sol.”',
+      text: 'Todo mundo tem uma versão que a rotina conhece e outra que só aparece quando se sente livre. O dia é a superfície, a noite é a profundidade e o pôr do sol é o horizonte, o instante em que as duas se encontram.',
+    },
+    development: [
+      'O pôr do sol organiza a campanha inteira. A paleta acompanha o relógio: laranja de dia, roxo à noite e as duas cores juntas no horizonte.',
+      'Na capa, a linha da água separa as duas versões: em cima, o verão; no reflexo, a noite. Os três pôsteres contam a mesma passagem em etapas. Nas ruas, um painel digital conta os minutos até o pôr do sol e muda quando ele acontece.',
+      'No vídeo principal, pessoas comuns saem da rotina e encontram, à noite, uma versão mais livre de si. No teaser, Gregory mergulha no mar ao fim da tarde e emerge como Grag Queen.',
+    ],
+    pieces: [
+      { src: '/images/projects/grag-queen/capa.webp', caption: 'Capa do álbum GREGORY', shape: 'square', cols: 4, tags: ['Peças publicitárias', 'Composição'] },
+      { src: '/images/projects/grag-queen/superficie.webp', caption: 'Pôster 1: Superfície, o dia', shape: 'tall', cols: 2, tags: ['Peças publicitárias', 'Composição'] },
+      { src: '/images/projects/grag-queen/horizonte.webp', caption: 'Pôster 2: Horizonte, o encontro', shape: 'tall', cols: 2, tags: ['Peças publicitárias', 'Composição'] },
+      { src: '/images/projects/grag-queen/profundidade.webp', caption: 'Pôster 3: Profundidade, a noite', shape: 'tall', cols: 2, tags: ['Peças publicitárias', 'Composição'] },
+      { src: '/images/projects/grag-queen/painel.webp', caption: 'Painel digital: antes e depois do pôr do sol', shape: 'wide', cols: 6, tags: ['Peças publicitárias', 'Mockups'] },
+      {
+        src: '/images/projects/grag-queen/video-principal.webp',
+        video: '/videos/grag-queen/video-principal.mp4',
+        caption: 'Vídeo principal (78 s, com som)',
+        shape: 'wide',
+        cols: 4,
+      },
+      {
+        src: '/images/projects/grag-queen/teaser.webp',
+        video: '/videos/grag-queen/teaser.mp4',
+        caption: 'Teaser do mergulho (24 s, com som)',
+        shape: 'tall',
+        cols: 2,
+      },
+    ],
+    tools: [
+      'Adobe Photoshop',
+      'Adobe Premiere',
+      'ChatGPT (geração de imagens)',
+      'Google Flow (geração de vídeo)',
+      'Claude (apoio na direção de arte, mockups e finalização dos vídeos)',
+    ],
+    credits:
+      'Projeto em grupo (Projeto Integrado). Caio Caritato: liderança do projeto, direção criativa e direção de arte; nos vídeos, ideia, geração das cenas e acompanhamento da edição. Pesquisa, desenvolvimento e edição original dos vídeos em conjunto com o grupo. Releitura visual de Caio Caritato, dezembro de 2026.',
+    processText:
+      'A campanha original é de junho de 2026. Esta é uma releitura de dezembro do mesmo ano. O conceito e o slogan são os mesmos. O que mudou foi a direção de arte: uma única tipografia, cinco cores, a mesma personagem na capa e nos pôsteres, e painéis só com mar, título e contagem.',
+    process: [
+      { src: '/images/projects/grag-queen/antes-posteres.webp', caption: 'Pôsteres: antes (junho)', shape: 'wide', cols: 3 },
+      { src: '/images/projects/grag-queen/depois-posteres.webp', caption: 'Pôsteres: depois (dezembro)', shape: 'wide', cols: 3 },
+    ],
+    extras: [
+      { src: '/images/projects/grag-queen/vinil.webp', caption: 'Vinil duplo: lado A, Superfície; lado B, Profundidade', shape: 'wide', cols: 2 },
+      { src: '/images/projects/grag-queen/sunset-session.webp', caption: 'Sunset Session: show gratuito na praia, com o álbum lançado quando o sol se põe', shape: 'wide', cols: 2 },
+      { src: '/images/projects/grag-queen/trend.webp', caption: 'Trend #DepoisDoPôrDoSol: o público mostra as próprias versões', shape: 'wide', cols: 2 },
+    ],
+  },
   {
     slug: 'stone',
     title: 'Stone',
@@ -325,10 +403,12 @@ export function getProject(slug: string | undefined) {
 // Ajusta os caminhos das imagens para o local onde o site estiver hospedado
 for (const p of projects) {
   p.cover = asset(p.cover)
+  if (p.cardCover) p.cardCover = asset(p.cardCover)
   if (p.previewVideo) p.previewVideo = asset(p.previewVideo)
   p.pieces.forEach((pc) => {
     pc.src = asset(pc.src)
     if (pc.video) pc.video = asset(pc.video)
   })
   p.process.forEach((pc) => (pc.src = asset(pc.src)))
+  p.extras?.forEach((pc) => (pc.src = asset(pc.src)))
 }
